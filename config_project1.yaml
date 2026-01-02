@@ -1,0 +1,103 @@
+# Configuration file for Sentiment Analysis Project
+
+# Model Configuration
+model:
+  lstm:
+    vocab_size: 5000
+    embedding_dim: 100
+    hidden_dim: 256
+    n_layers: 2
+    dropout: 0.3
+    bidirectional: true
+  
+  ulmfit:
+    pretrained_model: "lstm"
+    transfer_learning_layers: 2
+    discriminative_lr: true
+    lr_ratio: 10
+
+# Training Configuration
+training:
+  lstm:
+    batch_size: 32
+    learning_rate: 0.001
+    num_epochs: 15
+    early_stopping: true
+    patience: 3
+    weight_decay: 0.0001
+    gradient_clip: 1.0
+  
+  ulmfit:
+    batch_size: 16
+    learning_rate: 0.0001
+    num_epochs: 3
+    early_stopping: true
+    patience: 2
+    warmup_steps: 500
+    weight_decay: 0.01
+    gradient_clip: 1.0
+
+# Data Configuration
+data:
+  dataset_name: "imdb"
+  max_seq_length: 256
+  vocab_size: 5000
+  train_val_split: 0.9
+  test_split: 0.5
+  random_seed: 42
+  preprocessing:
+    lowercase: true
+    remove_special_chars: false
+    remove_stopwords: false
+    lemmatization: false
+
+# Device Configuration
+device:
+  device_type: "auto"  # "auto" (CUDA if available, else CPU), "cuda", "cpu"
+  multi_gpu: false
+  num_workers: 4
+
+# Evaluation Configuration
+evaluation:
+  metrics:
+    - accuracy
+    - precision
+    - recall
+    - f1_score
+    - roc_auc
+  save_predictions: true
+  save_embeddings: false
+  plot_results: true
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  log_file: "logs/training.log"
+  save_interval: 100  # Save checkpoint every N batches
+  checkpoint_dir: "checkpoints/"
+
+# Paths Configuration
+paths:
+  data_dir: "data/"
+  raw_data_dir: "data/raw/"
+  processed_data_dir: "data/processed/"
+  model_dir: "models/"
+  results_dir: "results/"
+  log_dir: "logs/"
+  checkpoint_dir: "checkpoints/"
+  vocab_file: "data/vocab.pkl"
+
+# Reproducibility
+reproducibility:
+  random_seed: 42
+  deterministic: true
+  benchmark: false
+
+# Advanced Training Settings
+advanced:
+  use_amp: false  # Automatic Mixed Precision
+  gradient_accumulation_steps: 1
+  eval_accumulation_steps: 10
+  save_total_limit: 3  # Keep only 3 best checkpoints
+  metric_for_best_model: "f1"  # "f1", "accuracy", "loss"
+  greater_is_better: true

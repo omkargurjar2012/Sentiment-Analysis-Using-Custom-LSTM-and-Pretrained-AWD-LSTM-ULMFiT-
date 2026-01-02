@@ -1,0 +1,106 @@
+# Data
+data/raw/
+data/processed/
+*.csv
+*.tsv
+
+# Models
+models/
+checkpoints/
+*.pth
+*.pt
+*.pickle
+*.pkl
+
+# Results
+results/
+results_bert/
+outputs/
+logs/
+*.log
+
+# Notebooks
+.ipynb_checkpoints/
+*.ipynb
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Temporary files
+*.tmp
+*.temp
+*.cache
+
+# HuggingFace cache
+.cache/
+huggingface/
+
+# Weights & Biases
+wandb/
+
+# Environment variables
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints
+
+# TensorFlow
+.tensorboard
+runs/
+
+# Large files
+*.zip
+*.tar
+*.tar.gz
+
+# Caches
+*.cache
+.cache
+
+# Temporary notebooks
+*_temp.ipynb
+*_test.ipynb
